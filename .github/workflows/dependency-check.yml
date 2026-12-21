@@ -19,6 +19,7 @@ jobs:
       - name: Set up Java
         uses: actions/setup-java@v6.3.0
         with:
+          problem-matcher: true
           distribution: temurin
           java-version: '21'
 

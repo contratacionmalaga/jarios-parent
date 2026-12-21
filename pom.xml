@@ -6,7 +6,7 @@
 
     <groupId>local.jarios</groupId>
     <artifactId>jarios-parent</artifactId>
-    <version>1.0.17</version>
+    <version>2.0.0</version>
     <packaging>pom</packaging>
 
     <name>jarios-parent</name>
@@ -37,25 +37,25 @@
         <assertj.version>3.27.7</assertj.version>
         <hibernate.version>7.4.17.Final</hibernate.version>
         <hikaricp.version>7.1.0</hikaricp.version>
-        <jackson.version>2.22.4</jackson.version>
-        <jackson.annotations.version>2.22</jackson.annotations.version>
+        <jackson.version>2.23.0</jackson.version>
+        <jackson.annotations.version>2.23</jackson.annotations.version>
         <jakarta.xml.bind.version>4.0.5</jakarta.xml.bind.version>
         <jaxb.runtime.version>4.0.9</jaxb.runtime.version>
         <jakarta.mail.version>2.0.2</jakarta.mail.version>
         <jakarta.persistence.version>3.2.0</jakarta.persistence.version>
-        <jsoup.version>1.23.2</jsoup.version>
+        <jsoup.version>1.24.1</jsoup.version>
         <junit.version>6.1.3</junit.version>
-        <logback.version>1.6.6</logback.version>
+        <logback.version>1.6.8</logback.version>
         <lombok.version>1.18.48</lombok.version>
-        <mariadb.version>3.5.11</mariadb.version>
-        <poi.version>5.5.1</poi.version>
+        <mariadb.version>4.0.0</mariadb.version>
+        <poi.version>6.0.0</poi.version>
         <reflections.version>0.10.2</reflections.version>
         <slf4j.version>2.0.20</slf4j.version>
         <log4j.version>2.26.1</log4j.version>
         <gson.version>2.15.0</gson.version>
         <java-uuid-generator.version>5.2.0</java-uuid-generator.version>
         <uuid.version>5.2.0</uuid.version>
-        <postgresql.version>42.7.14</postgresql.version>
+        <postgresql.version>42.7.15</postgresql.version>
         <h2.version>2.5.252</h2.version>
         <commons.text.version>1.15.0</commons.text.version>
         <commons.collections.version>4.6.0</commons.collections.version>
@@ -65,13 +65,13 @@
         <jasypt.version>1.9.3</jasypt.version>
         <jakarta.validation.version>3.1.1</jakarta.validation.version>
         <jakarta.annotation.version>3.0.0</jakarta.annotation.version>
-        <checkstyle.version>14.3.0</checkstyle.version>
+        <checkstyle.version>14.4.0</checkstyle.version>
         <checkstyle.config.location>google_checks.xml</checkstyle.config.location>
         <checkstyle.console.output>true</checkstyle.console.output>
         <checkstyle.fails.on.error>true</checkstyle.fails.on.error>
         <checkstyle.max.violations>0</checkstyle.max.violations>
         <jacoco.plugin.version>0.8.16</jacoco.plugin.version>
-        <!-- Google Java Format 1.37.0 is incompatible with Spotless 3.10.4 (upstream #3126). -->
+        <!-- Keep the current formatter while upgrading Spotless to avoid unrelated formatting changes. -->
         <google.java.format.version>1.36.1</google.java.format.version>
         <javadoc.fail.on.error>true</javadoc.fail.on.error>
         <javadoc.doclint>none</javadoc.doclint>
@@ -80,11 +80,11 @@
         <dependency.check.fail.build.on.cvss>8.0</dependency.check.fail.build.on.cvss>
 
         <encrypt-helper.version>7.1.0</encrypt-helper.version>
-        <email-helper.version>6.2.0</email-helper.version>
+        <email-helper.version>6.4.0</email-helper.version>
         <property-helper.version>6.1.0</property-helper.version>
         <version-helper.version>6.2.0</version-helper.version>
 
-        <build.helper.maven.plugin.version>3.6.2</build.helper.maven.plugin.version>
+        <build.helper.maven.plugin.version>3.8.0</build.helper.maven.plugin.version>
         <dependency.check.maven.version>13.0.0</dependency.check.maven.version>
         <findsecbugs.plugin.version>1.14.0</findsecbugs.plugin.version>
         <maven.antrun.plugin.version>3.2.0</maven.antrun.plugin.version>
@@ -93,7 +93,7 @@
         <maven.clean.plugin.version>3.5.0</maven.clean.plugin.version>
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
         <maven.dependency.plugin.version>3.11.0</maven.dependency.plugin.version>
-        <maven.enforcer.plugin.version>3.6.3</maven.enforcer.plugin.version>
+        <maven.enforcer.plugin.version>3.7.0</maven.enforcer.plugin.version>
         <maven.failsafe.plugin.version>3.6.1</maven.failsafe.plugin.version>
         <maven.jar.plugin.version>3.5.1</maven.jar.plugin.version>
         <maven.javadoc.plugin.version>3.12.0</maven.javadoc.plugin.version>
@@ -103,8 +103,8 @@
         <maven.source.plugin.version>3.4.0</maven.source.plugin.version>
         <maven.surefire.plugin.version>3.6.1</maven.surefire.plugin.version>
         <spotbugs.maven.plugin.version>4.10.5.0</spotbugs.maven.plugin.version>
-        <spotless.maven.plugin.version>3.10.4</spotless.maven.plugin.version>
-        <versions.maven.plugin.version>2.23.0</versions.maven.plugin.version>
+        <spotless.maven.plugin.version>3.12.0</spotless.maven.plugin.version>
+        <versions.maven.plugin.version>2.25.3</versions.maven.plugin.version>
     </properties>
 
     <dependencyManagement>

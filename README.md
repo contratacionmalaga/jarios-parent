@@ -2,28 +2,29 @@
 
 Configuración Maven centralizada para los proyectos Java de `local.jarios`: gestión de dependencias, herramientas de construcción, controles de calidad y publicación de artefactos.
 
-**Artefacto Maven:** `local.jarios:jarios-parent:1.0.17`
+**Artefacto Maven:** `local.jarios:jarios-parent:2.0.0`
 **Repositorio:** [contratacionmalaga/jarios-parent](https://github.com/contratacionmalaga/jarios-parent)
 
 ## Información de la versión
 
 | Característica | Configuración |
 |---|---|
-| Versión del parent | **1.0.17** |
+| Versión del parent | **2.0.0** |
 | Tipo de artefacto | `pom` |
 | Java de referencia y compilación | **21** |
 | Maven mínimo configurado | **3.10.0** |
-| Maven distribuido mediante Wrapper | **3.10.1** |
+| Maven distribuido mediante Wrapper | **3.10.2** |
 | Maven Wrapper | **3.3.4** |
 | Codificación | UTF-8 |
 | Dependencias gestionadas | 40 |
 | Plugins gestionados | 21 |
 | Publicación | GitHub Packages |
-| Fecha de revisión del inventario | 20 de noviembre de 2026 |
+| Fecha de revisión del inventario | 25 de noviembre de 2026 |
 
-La versión 1.0.17 actualiza Hibernate a **7.4.17.Final**, Surefire y Failsafe a **3.6.1**, y JaCoCo a **0.8.16**. El Wrapper usa Maven **3.10.1** y el mínimo para los consumidores sigue siendo **3.10.0**.
+La versión 2.0.0 incorpora **Apache POI 6.0.0** y **MariaDB Connector/J 4.0.0**. También actualiza Jackson 2, el driver PostgreSQL, Logback, jsoup, email-helper y los plugins de calidad y mantenimiento. Los requisitos de ejecución son Java 21 y Maven 3.10.0 o posterior.
 
-Se mantiene la numeración de mantenimiento utilizada en las versiones 1.0.x. Java continúa en 21, POI en 5.5.1 y Maven Site Plugin en 4.0.0-M16. Esta versión no migra a POI 6, MariaDB Connector/J 4 ni Jackson 3.
+- **MariaDB Connector/J 4** usa `sslMode=verify-full` de forma predeterminada. Comprueba las conexiones JDBC de las aplicaciones y los entornos de pruebas, incluida la confianza en el certificado del servidor. [Notas de Connector/J 4](https://mariadb.com/resources/blog/whats-new-in-mariadb-connector-j-4-0/)
+- **Apache POI 6** devuelve por defecto el resultado guardado de las celdas con fórmulas en `DataFormatter.formatCellValue` si se invoca sin evaluador. La descarga oficial de órganos de contratación comprobada el 25 de noviembre de 2026 carece de fórmulas y produjo la misma fecha y las mismas filas con POI 5.5.1 y 6.0.0. [Historial de Apache POI](https://poi.apache.org/changes.html)
 
 Las tablas siguientes muestran las versiones configuradas en esta versión. El `pom.xml` es la fuente de referencia. Cada PR de actualización debe mantener sincronizado este inventario.
 
@@ -68,7 +69,7 @@ Declarar el parent en el POM:
 <parent>
     <groupId>local.jarios</groupId>
     <artifactId>jarios-parent</artifactId>
-    <version>1.0.17</version>
+    <version>2.0.0</version>
     <relativePath/>
 </parent>
 ```
@@ -101,29 +102,29 @@ Para instalar este parent en el repositorio Maven local:
 
 | Coordenadas Maven | Versión | Propiedad | Finalidad |
 |---|---|---|---|
-| `ch.qos.logback:logback-classic` | 1.6.6 | `logback.version` | Implementación de logging |
-| `com.fasterxml.jackson.core:jackson-annotations` | 2.22 | `jackson.annotations.version` | Anotaciones JSON |
-| `com.fasterxml.jackson.core:jackson-core` | 2.22.4 | `jackson.version` | Procesamiento JSON |
-| `com.fasterxml.jackson.core:jackson-databind` | 2.22.4 | `jackson.version` | Conversión entre Java y JSON |
-| `com.fasterxml.jackson.datatype:jackson-datatype-jsr310` | 2.22.4 | `jackson.version` | Soporte JSON de fechas y horas |
+| `ch.qos.logback:logback-classic` | 1.6.8 | `logback.version` | Implementación de logging |
+| `com.fasterxml.jackson.core:jackson-annotations` | 2.23 | `jackson.annotations.version` | Anotaciones JSON |
+| `com.fasterxml.jackson.core:jackson-core` | 2.23.0 | `jackson.version` | Procesamiento JSON |
+| `com.fasterxml.jackson.core:jackson-databind` | 2.23.0 | `jackson.version` | Conversión entre Java y JSON |
+| `com.fasterxml.jackson.datatype:jackson-datatype-jsr310` | 2.23.0 | `jackson.version` | Soporte JSON de fechas y horas |
 | `com.sun.mail:jakarta.mail` | 2.0.2 | `jakarta.mail.version` | Servicios de correo |
 | `com.zaxxer:HikariCP` | 7.1.0 | `hikaricp.version` | Pool de conexiones JDBC |
 | `jakarta.persistence:jakarta.persistence-api` | 3.2.0 | `jakarta.persistence.version` | API de persistencia |
 | `jakarta.xml.bind:jakarta.xml.bind-api` | 4.0.5 | `jakarta.xml.bind.version` | API XML |
 | `org.glassfish.jaxb:jaxb-runtime` | 4.0.9 | `jaxb.runtime.version` | Implementación JAXB |
-| `local.jarios:email-helper` | 6.2.0 | `email-helper.version` | Helper propio de correo |
+| `local.jarios:email-helper` | 6.4.0 | `email-helper.version` | Helper propio de correo |
 | `local.jarios:encrypt-helper` | 7.1.0 | `encrypt-helper.version` | Helper propio de cifrado |
 | `local.jarios:properties-helper` | 6.1.0 | `property-helper.version` | Helper propio de propiedades |
 | `local.jarios:version-helper` | 6.2.0 | `version-helper.version` | Helper propio de versiones |
 | `org.assertj:assertj-core` | 3.27.7 | `assertj.version` | Aserciones para pruebas |
 | `org.hibernate.orm:hibernate-core` | 7.4.17.Final | `hibernate.version` | Persistencia ORM |
 | `org.hibernate.orm:hibernate-hikaricp` | 7.4.17.Final | `hibernate.version` | Integración Hibernate/HikariCP |
-| `org.jsoup:jsoup` | 1.23.2 | `jsoup.version` | Tratamiento HTML |
+| `org.jsoup:jsoup` | 1.24.1 | `jsoup.version` | Tratamiento HTML |
 | `org.apache.logging.log4j:log4j-core` | 2.26.1 | `log4j.version` | Implementación de logging |
 | `org.apache.logging.log4j:log4j-to-slf4j` | 2.26.1 | `log4j.version` | Puente Log4j hacia SLF4J |
 | `com.google.code.gson:gson` | 2.15.0 | `gson.version` | Serialización JSON |
 | `com.fasterxml.uuid:java-uuid-generator` | 5.2.0 | `java-uuid-generator.version` | Generación de UUID |
-| `org.postgresql:postgresql` | 42.7.14 | `postgresql.version` | Controlador JDBC PostgreSQL |
+| `org.postgresql:postgresql` | 42.7.15 | `postgresql.version` | Controlador JDBC PostgreSQL |
 | `com.h2database:h2` | 2.5.252 | `h2.version` | Base de datos H2 |
 | `org.apache.commons:commons-text` | 1.15.0 | `commons.text.version` | Utilidades de texto |
 | `org.apache.commons:commons-collections4` | 4.6.0 | `commons.collections.version` | Utilidades de colecciones |
@@ -135,9 +136,9 @@ Para instalar este parent en el repositorio Maven local:
 | `jakarta.validation:jakarta.validation-api` | 3.1.1 | `jakarta.validation.version` | API de validación |
 | `jakarta.annotation:jakarta.annotation-api` | 3.0.0 | `jakarta.annotation.version` | Anotaciones comunes |
 | `org.junit.jupiter:junit-jupiter` | 6.1.3 | `junit.version` | Pruebas JUnit |
-| `org.mariadb.jdbc:mariadb-java-client` | 3.5.11 | `mariadb.version` | Controlador JDBC MariaDB |
-| `org.apache.poi:poi` | 5.5.1 | `poi.version` | Documentos Office |
-| `org.apache.poi:poi-ooxml` | 5.5.1 | `poi.version` | Documentos Office OOXML |
+| `org.mariadb.jdbc:mariadb-java-client` | 4.0.0 | `mariadb.version` | Controlador JDBC MariaDB |
+| `org.apache.poi:poi` | 6.0.0 | `poi.version` | Documentos Office |
+| `org.apache.poi:poi-ooxml` | 6.0.0 | `poi.version` | Documentos Office OOXML |
 | `org.projectlombok:lombok` | 1.18.48 | `lombok.version` | Generación de código mediante anotaciones |
 | `org.reflections:reflections` | 0.10.2 | `reflections.version` | Exploración de metadatos de clases |
 | `org.slf4j:slf4j-api` | 2.0.20 | `slf4j.version` | API de logging |
@@ -155,7 +156,7 @@ Para instalar este parent en el repositorio Maven local:
 
 | Artefacto | Versión | Repositorio |
 |---|---|---|
-| `local.jarios:email-helper` | 6.2.0 | [email_helper](https://github.com/contratacionmalaga/email_helper) |
+| `local.jarios:email-helper` | 6.4.0 | [email_helper](https://github.com/contratacionmalaga/email_helper) |
 | `local.jarios:encrypt-helper` | 7.1.0 | [encrypt_helper](https://github.com/contratacionmalaga/encrypt_helper) |
 | `local.jarios:properties-helper` | 6.1.0 | [properties_helper](https://github.com/contratacionmalaga/properties_helper) |
 | `local.jarios:version-helper` | 6.2.0 | [version_helper](https://github.com/contratacionmalaga/version_helper) |
@@ -172,7 +173,7 @@ Consultar sus repositorios para conocer las APIs y requisitos específicos. `pro
 | `org.apache.maven.plugins:maven-clean-plugin` | 3.5.0 | Limpieza |
 | `org.apache.maven.plugins:maven-compiler-plugin` | 3.16.0 | Compilación Java |
 | `org.apache.maven.plugins:maven-dependency-plugin` | 3.11.0 | Inspección de dependencias |
-| `org.apache.maven.plugins:maven-enforcer-plugin` | 3.6.3 | Requisitos Java/Maven |
+| `org.apache.maven.plugins:maven-enforcer-plugin` | 3.7.0 | Requisitos Java/Maven |
 | `org.apache.maven.plugins:maven-failsafe-plugin` | 3.6.1 | Pruebas de integración |
 | `org.apache.maven.plugins:maven-jar-plugin` | 3.5.1 | Empaquetado JAR |
 | `org.apache.maven.plugins:maven-javadoc-plugin` | 3.12.0 | Documentación Java |
@@ -181,10 +182,10 @@ Consultar sus repositorios para conocer las APIs y requisitos específicos. `pro
 | `org.apache.maven.plugins:maven-site-plugin` | 4.0.0-M16 | Sitio Maven; versión milestone |
 | `org.apache.maven.plugins:maven-source-plugin` | 3.4.0 | Empaquetado de fuentes |
 | `org.apache.maven.plugins:maven-surefire-plugin` | 3.6.1 | Pruebas unitarias |
-| `com.diffplug.spotless:spotless-maven-plugin` | 3.10.4 | Formato |
+| `com.diffplug.spotless:spotless-maven-plugin` | 3.12.0 | Formato |
 | `com.github.spotbugs:spotbugs-maven-plugin` | 4.10.5.0 | Análisis estático |
-| `org.codehaus.mojo:build-helper-maven-plugin` | 3.6.2 | Tareas auxiliares |
-| `org.codehaus.mojo:versions-maven-plugin` | 2.23.0 | Mantenimiento de versiones |
+| `org.codehaus.mojo:build-helper-maven-plugin` | 3.8.0 | Tareas auxiliares |
+| `org.codehaus.mojo:versions-maven-plugin` | 2.25.3 | Mantenimiento de versiones |
 | `org.owasp:dependency-check-maven` | 13.0.0 | Vulnerabilidades conocidas |
 | `org.jacoco:jacoco-maven-plugin` | 0.8.16 | Cobertura |
 
@@ -192,7 +193,7 @@ Consultar sus repositorios para conocer las APIs y requisitos específicos. `pro
 
 | Componente | Propiedad | Versión | Uso |
 |---|---|---|---|
-| Checkstyle | `checkstyle.version` | 14.3.0 | Dependencia del plugin Checkstyle |
+| Checkstyle | `checkstyle.version` | 14.4.0 | Dependencia del plugin Checkstyle |
 | Google Java Format | `google.java.format.version` | 1.36.1 | Formateador de Spotless |
 | Find Security Bugs | `findsecbugs.plugin.version` | 1.14.0 | Propiedad heredable; no activa el analizador en este POM |
 | UUID, propiedad conservada | `uuid.version` | 5.2.0 | Propiedad heredable sin referencias internas |
@@ -201,7 +202,7 @@ La dependencia Java UUID Generator utiliza `java-uuid-generator.version=5.2.0`. 
 
 Maven Site permanece en **4.0.0-M16**, la versión milestone ya utilizada por el proyecto; no existe una actualización estable de esa línea verificada en esta revisión. No se ha sustituido por la línea 3.x ni migrado Maven a una versión preliminar de la línea 4.
 
-Google Java Format permanece en **1.36.1**: la versión 1.37.0 falla con Spotless 3.10.4 al llamar a `JavaFormatterOptions.Style.valueOf(String)`, eliminado en ese formateador. El fallo se reprodujo con código Java y JDK 21; véase el [problema upstream #3126](https://github.com/diffplug/spotless/issues/3126). A fecha de 20 de noviembre de 2026 están publicados Spotless 3.11.0 y Google Java Format 2.0.0, que restaura esa API. Su adopción requiere revisar los cambios de formato y las nuevas limpiezas de código; véanse las [notas de Google Java Format 2.0.0](https://github.com/google/google-java-format/releases/tag/v2.0.0).
+Spotless 3.12.0 usa Google Java Format 2.0.0 por defecto. Este POM fija **1.36.1** para conservar el formato de los consumidores durante la actualización del plugin. [Notas de Spotless](https://github.com/diffplug/spotless/blob/main/plugin-maven/CHANGES.md)
 
 JaCoCo no declara ejecuciones de instrumentación o informes. Failsafe no vincula metas al ciclo de vida. Los consumidores deben activar estas funciones cuando las necesiten.
 
@@ -311,7 +312,7 @@ Los workflows utilizan `ubuntu-latest` y Eclipse Temurin 21.
 | Acción | Versión |
 |---|---|
 | `actions/checkout` | v7.0.1 |
-| `actions/setup-java` | v6.1.0 |
+| `actions/setup-java` | v6.3.0 |
 | `actions/cache` | v6.1.0 |
 | `actions/upload-artifact` | v7.0.2 |
 
@@ -372,7 +373,9 @@ Para investigar un consumidor:
 
 ## Publicación de una versión
 
-La versión se prepara localmente y solo queda disponible para consumidores remotos después de publicarse. El workflow exige un tag `v<versión>` que coincida con el POM; para esta versión corresponde **`v1.0.17`**.
+La versión se prepara localmente y solo queda disponible para consumidores remotos después de publicarse. El workflow exige un tag `v<versión>` que coincida con el POM. Para esta versión corresponde **`v2.0.0`**.
+
+Las [notas de actualización](docs/releases/v2.0.0/readme.md) se usan como descripción de la release y se adjuntan como `readme.md`.
 
 El workflow obtiene el código del tag, comprueba la versión, ejecuta `clean verify`, publica con `deploy` y crea la GitHub Release si no existe. Adjunta los JAR de `target` cuando los encuentra; este proyecto publica principalmente un POM.
 
@@ -396,6 +399,10 @@ No se deben sobrescribir releases ya publicadas para distribuir cambios: prepara
 | Conflictos de bibliotecas | POM efectivo y árbol de dependencias |
 | Fallo de Testcontainers | Docker y coherencia entre núcleo y módulos |
 | Fallo de publicación | Coincidencia tag/POM, destino y permisos de escritura |
+
+## Verificación de la versión 2.0.0
+
+El POM pasó `-Pquality install` con Java 21 y Maven 3.10.2. Se comprobó que su inventario coincide con las versiones gestionadas y que los dos importadores resuelven email-helper 6.4.0 por herencia.
 
 ## Verificación de la versión 1.0.17
 

@@ -46,6 +46,7 @@ jobs:
       - name: Set up Java
         uses: actions/setup-java@v6.3.0
         with:
+          problem-matcher: true
           distribution: temurin
           java-version: '21'
           server-id: github-releases
@@ -100,18 +101,32 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release view "${{ steps.release.outputs.tag }}" >/dev/null 2>&1 || \
-          gh release create "${{ steps.release.outputs.tag }}" \
+          TAG="${{ steps.release.outputs.tag }}"
+          NOTES_FILE="docs/releases/${TAG}/readme.md"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            exit 0
+          fi
+          if [[ -f "${NOTES_FILE}" ]]; then
+            notes=(--notes-file "${NOTES_FILE}")
+          else
+            notes=(--notes "Release ${{ github.event.repository.name }} ${{ steps.release.outputs.version }}.")
+          fi
+          gh release create "${TAG}" \
             --title "${{ github.event.repository.name }} ${{ steps.release.outputs.version }}" \
-            --notes "Release ${{ github.event.repository.name }} ${{ steps.release.outputs.version }}."
+            "${notes[@]}"
 
       - name: Upload release artifacts
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
+          TAG="${{ steps.release.outputs.tag }}"
+          NOTES_FILE="docs/releases/${TAG}/readme.md"
+          if [[ -f "${NOTES_FILE}" ]]; then
+            gh release upload "${TAG}" "${NOTES_FILE}" --clobber
+          fi
           if compgen -G "target/*.jar" > /dev/null; then
-            gh release upload "${{ steps.release.outputs.tag }}" target/*.jar --clobber
+            gh release upload "${TAG}" target/*.jar --clobber
           else
             echo "No JAR artifacts found to upload."
           fi
