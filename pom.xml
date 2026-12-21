@@ -37,7 +37,7 @@
         <assertj.version>3.27.7</assertj.version>
         <hibernate.version>7.4.18.Final</hibernate.version>
         <hikaricp.version>7.1.0</hikaricp.version>
-        <jackson.version>2.23.0</jackson.version>
+        <jackson.version>2.23.1</jackson.version>
         <jackson.annotations.version>2.23</jackson.annotations.version>
         <jakarta.xml.bind.version>4.0.6</jakarta.xml.bind.version>
         <jaxb.runtime.version>4.0.9</jaxb.runtime.version>
