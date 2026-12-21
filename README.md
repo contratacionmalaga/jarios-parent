@@ -2,26 +2,26 @@
 
 Configuración Maven centralizada para los proyectos Java de `local.jarios`: gestión de dependencias, herramientas de construcción, controles de calidad y publicación de artefactos.
 
-**Artefacto Maven:** `local.jarios:jarios-parent:2.0.1`
+**Artefacto Maven:** `local.jarios:jarios-parent:3.0.0`
 **Repositorio:** [contratacionmalaga/jarios-parent](https://github.com/contratacionmalaga/jarios-parent)
 
 ## Información de la versión
 
 | Característica | Configuración |
 |---|---|
-| Versión del parent | **2.0.1** |
+| Versión del parent | **3.0.0** |
 | Tipo de artefacto | `pom` |
 | Java de referencia y compilación | **21** |
 | Maven mínimo configurado | **3.10.0** |
 | Maven distribuido mediante Wrapper | **3.10.3** |
 | Maven Wrapper | **3.3.4** |
 | Codificación | UTF-8 |
-| Dependencias gestionadas | 40 |
+| Dependencias gestionadas | 36 |
 | Plugins gestionados | 21 |
 | Publicación | GitHub Packages |
 | Fecha de revisión del inventario | 21 de diciembre de 2026 |
 
-La versión 2.0.1 actualiza Hibernate, Jackson, Jakarta XML Binding, Apache POI, Surefire, Failsafe y OWASP Dependency Check. El Wrapper usa Maven 3.10.3. Se mantienen los requisitos de Java 21 y Maven 3.10.0 o posterior.
+La versión 3.0.0 deja en manos de cada consumidor la elección de las versiones de los cuatro helpers de `local.jarios`. Antes de cambiar el parent, revisa la [guía de migración](#migración-de-los-helpers-a-300). Se mantienen las 36 dependencias externas, los 21 plugins y los requisitos de Java y Maven de 2.0.1.
 
 - **MariaDB Connector/J 4** usa `sslMode=verify-full` de forma predeterminada. Comprueba las conexiones JDBC de las aplicaciones y los entornos de pruebas, incluida la confianza en el certificado del servidor. [Notas de Connector/J 4](https://mariadb.com/resources/blog/whats-new-in-mariadb-connector-j-4-0/)
 - **Apache POI 6** devuelve por defecto el resultado guardado de las celdas con fórmulas en `DataFormatter.formatCellValue` si se invoca sin evaluador. La descarga oficial de órganos de contratación comprobada el 25 de noviembre de 2026 carece de fórmulas y produjo la misma fecha y las mismas filas con POI 5.5.1 y 6.0.0. [Historial de Apache POI](https://poi.apache.org/changes.html)
@@ -69,14 +69,14 @@ Declarar el parent en el POM:
 <parent>
     <groupId>local.jarios</groupId>
     <artifactId>jarios-parent</artifactId>
-    <version>2.0.1</version>
+    <version>3.0.0</version>
     <relativePath/>
 </parent>
 ```
 
 `<relativePath/>` evita buscar el parent en una ruta local implícita. La versión debe estar publicada en un repositorio configurado o instalada localmente.
 
-Declarar las dependencias necesarias sin repetir su versión:
+Las dependencias externas gestionadas por el parent pueden declararse sin versión.
 
 ```xml
 <dependencies>
@@ -112,10 +112,6 @@ Para instalar este parent en el repositorio Maven local:
 | `jakarta.persistence:jakarta.persistence-api` | 3.2.0 | `jakarta.persistence.version` | API de persistencia |
 | `jakarta.xml.bind:jakarta.xml.bind-api` | 4.0.6 | `jakarta.xml.bind.version` | API XML |
 | `org.glassfish.jaxb:jaxb-runtime` | 4.0.9 | `jaxb.runtime.version` | Implementación JAXB |
-| `local.jarios:email-helper` | 6.4.0 | `email-helper.version` | Helper propio de correo |
-| `local.jarios:encrypt-helper` | 7.1.0 | `encrypt-helper.version` | Helper propio de cifrado |
-| `local.jarios:properties-helper` | 6.1.0 | `property-helper.version` | Helper propio de propiedades |
-| `local.jarios:version-helper` | 6.2.0 | `version-helper.version` | Helper propio de versiones |
 | `org.assertj:assertj-core` | 3.27.7 | `assertj.version` | Aserciones para pruebas |
 | `org.hibernate.orm:hibernate-core` | 7.4.18.Final | `hibernate.version` | Persistencia ORM |
 | `org.hibernate.orm:hibernate-hikaricp` | 7.4.18.Final | `hibernate.version` | Integración Hibernate/HikariCP |
@@ -152,16 +148,31 @@ Para instalar este parent en el repositorio Maven local:
 - **Testcontainers:** `mariadb:1.21.4` y `testcontainers-mariadb:2.0.5` son coordenadas de generaciones distintas. El núcleo gestionado es `testcontainers:2.0.5`. Se conserva la entrada antigua para los consumidores existentes, pero se debe verificar expresamente su árbol de dependencias antes de combinarla con el núcleo 2.x. La migración requiere revisar el artefacto y el código consumidor.
 - **H2:** verificar las consultas y las pruebas de persistencia del consumidor al adoptar 2.5.252, especialmente si conserva bases de datos entre ejecuciones.
 
-### Paquetes propios
+## Migración de los helpers a 3.0.0
 
-| Artefacto | Versión | Repositorio |
-|---|---|---|
-| `local.jarios:email-helper` | 6.4.0 | [email_helper](https://github.com/contratacionmalaga/email_helper) |
-| `local.jarios:encrypt-helper` | 7.1.0 | [encrypt_helper](https://github.com/contratacionmalaga/encrypt_helper) |
-| `local.jarios:properties-helper` | 6.1.0 | [properties_helper](https://github.com/contratacionmalaga/properties_helper) |
-| `local.jarios:version-helper` | 6.2.0 | [version_helper](https://github.com/contratacionmalaga/version_helper) |
+Cada aplicación elige las versiones de `email-helper`, `encrypt-helper`, `properties-helper` y `version-helper` que utiliza. El parent deja de definir sus propiedades y sus entradas en `dependencyManagement`. Los proyectos que siguen usando una versión anterior del parent mantienen su resolución actual.
 
-Consultar sus repositorios para conocer las APIs y requisitos específicos. `properties-helper` utiliza la propiedad `property-helper.version`, en singular.
+1. Ejecuta `./mvnw help:effective-pom` con el parent anterior y anota las versiones resueltas de los helpers que utilizas.
+2. Declara esas versiones en el POM del consumidor. Si ya hay propiedades locales, referencia cada una en el elemento `<version>` de su dependencia. También puedes usar un `dependencyManagement` propio.
+3. Cambia el parent a `3.0.0` y comprueba el árbol con `./mvnw dependency:tree -Dincludes=local.jarios`. Ejecuta `./mvnw clean verify` con los servicios de pruebas del proyecto.
+
+Ejemplo para una aplicación que elige `email-helper` 6.5.0. Integra ambos bloques en las secciones existentes del POM.
+
+```xml
+<properties>
+    <email-helper.version>6.5.0</email-helper.version>
+</properties>
+
+<dependencies>
+    <dependency>
+        <groupId>local.jarios</groupId>
+        <artifactId>email-helper</artifactId>
+        <version>${email-helper.version}</version>
+    </dependency>
+</dependencies>
+```
+
+Definir solo la propiedad deja la dependencia sin versión. Para `properties-helper`, la propiedad anterior se llamaba `property-helper.version` en singular. Revisa las [notas de migración y el impacto por proyecto](docs/releases/v3.0.0/readme.md).
 
 ## Plugins de construcción
 
@@ -261,10 +272,6 @@ Cada repositorio Maven debe tener un servidor del mismo identificador en `settin
 | Identificador | URL |
 |---|---|
 | `github-jarios-parent` | `https://maven.pkg.github.com/contratacionmalaga/jarios-parent` |
-| `github-email-helper` | `https://maven.pkg.github.com/contratacionmalaga/email_helper` |
-| `github-properties-helper` | `https://maven.pkg.github.com/contratacionmalaga/properties_helper` |
-| `github-version-helper` | `https://maven.pkg.github.com/contratacionmalaga/version_helper` |
-| `github-encrypt-helper` | `https://maven.pkg.github.com/contratacionmalaga/encrypt_helper` |
 
 Ejemplo mínimo para resolver el parent, que debe integrarse con la configuración Maven existente:
 
@@ -294,7 +301,7 @@ Ejemplo mínimo para resolver el parent, que debe integrarse con la configuraci�
 </settings>
 ```
 
-Añadir las parejas de servidor y repositorio correspondientes a los helpers utilizados. Las credenciales deben tener acceso a los paquetes y mantenerse fuera del repositorio.
+Cada consumidor configura los repositorios y servidores correspondientes a los helpers que utilice. Las credenciales deben tener acceso a los paquetes y mantenerse fuera del repositorio.
 
 `distributionManagement` define dónde publicar, no desde dónde resolver dependencias. Este POM publica mediante `github-releases` o `github-snapshots`, ambos dirigidos al repositorio de paquetes de `jarios-parent`. Los consumidores que publiquen sus propios artefactos deben revisar y, cuando corresponda, sobrescribir el destino heredado.
 
@@ -322,7 +329,7 @@ Credenciales:
 - `GITHUB_TOKEN`: publicación de paquetes y creación de releases, conforme a los permisos del workflow.
 - `NVD_API_KEY`: consultas de vulnerabilidades a NVD.
 
-El token utilizado debe tener acceso efectivo a los paquetes de otros repositorios. La acción local `setup-maven-private` genera y sobrescribe `~/.m2/settings.xml` en el runner. `setup-project-artifacts` no prepara artefactos adicionales actualmente.
+La compilación del parent ya no necesita acceso a los repositorios de los cuatro helpers. La acción local `setup-maven-private` genera y sobrescribe `~/.m2/settings.xml` en el runner. `setup-project-artifacts` no prepara artefactos adicionales actualmente.
 
 ## Actualizaciones mediante Dependabot
 
@@ -373,9 +380,9 @@ Para investigar un consumidor:
 
 ## Publicación de una versión
 
-La versión se prepara localmente y solo queda disponible para consumidores remotos después de publicarse. El workflow exige un tag `v<versión>` que coincida con el POM. Para esta versión corresponde **`v2.0.1`**.
+La versión se prepara localmente y solo queda disponible para consumidores remotos después de publicarse. El workflow exige un tag `v<versión>` que coincida con el POM. Para esta versión corresponde **`v3.0.0`**.
 
-Las [notas de actualización](docs/releases/v2.0.1/readme.md) se usan como descripción de la release y se adjuntan como `readme.md`.
+Las [notas de actualización](docs/releases/v3.0.0/readme.md) se usan como descripción de la release y se adjuntan como `readme.md`.
 
 El workflow obtiene el código del tag, comprueba la versión, ejecuta `clean verify`, publica con `deploy` y crea la GitHub Release si no existe. Adjunta los JAR de `target` cuando los encuentra; este proyecto publica principalmente un POM.
 
@@ -387,7 +394,8 @@ No se deben sobrescribir releases ya publicadas para distribuir cambios: prepara
 
 | Síntoma | Comprobación |
 |---|---|
-| Parent o helper no encontrado | Versión publicada, repositorio y acceso al paquete |
+| Falta la versión de un helper | Declarar la versión en la dependencia o en la gestión local del consumidor |
+| Parent no encontrado | Versión publicada, repositorio y acceso al paquete |
 | HTTP 401 o 403 | Token, permisos e identificadores de servidor/repositorio |
 | Dependabot no abre PR Maven | Archivo en `main`, programación, registros y secreto de Dependabot |
 | CI de Dependabot no accede a paquetes | `PACKAGES_TOKEN` en secretos de Dependabot y acceso a los paquetes |
@@ -399,6 +407,12 @@ No se deben sobrescribir releases ya publicadas para distribuir cambios: prepara
 | Conflictos de bibliotecas | POM efectivo y árbol de dependencias |
 | Fallo de Testcontainers | Docker y coherencia entre núcleo y módulos |
 | Fallo de publicación | Coincidencia tag/POM, destino y permisos de escritura |
+
+## Verificación de la versión 3.0.0
+
+El parent pasó `-Pquality clean verify` con Java 21 y Maven 3.10.3. Se contrastaron las 36 dependencias externas y los 21 plugins con el POM. Dependency-Check terminó sin dependencias directas que analizar.
+
+Las copias de los cuatro helpers y de los dos importadores pasaron 225 pruebas sin fallos ni omisiones. Los importadores se probaron con MariaDB 11.4 después de declarar las versiones que resolvían previamente. Las [notas de la versión](docs/releases/v3.0.0/readme.md) detallan la migración y el alcance de las pruebas.
 
 ## Verificación de la versión 2.0.1
 

@@ -7,36 +7,12 @@ registries:
     url: https://maven.pkg.github.com/contratacionmalaga/jarios-parent
     username: contratacionmalaga
     password: ${{ secrets.PACKAGES_TOKEN }}
-  github-email-helper:
-    type: maven-repository
-    url: https://maven.pkg.github.com/contratacionmalaga/email_helper
-    username: contratacionmalaga
-    password: ${{ secrets.PACKAGES_TOKEN }}
-  github-encrypt-helper:
-    type: maven-repository
-    url: https://maven.pkg.github.com/contratacionmalaga/encrypt_helper
-    username: contratacionmalaga
-    password: ${{ secrets.PACKAGES_TOKEN }}
-  github-properties-helper:
-    type: maven-repository
-    url: https://maven.pkg.github.com/contratacionmalaga/properties_helper
-    username: contratacionmalaga
-    password: ${{ secrets.PACKAGES_TOKEN }}
-  github-version-helper:
-    type: maven-repository
-    url: https://maven.pkg.github.com/contratacionmalaga/version_helper
-    username: contratacionmalaga
-    password: ${{ secrets.PACKAGES_TOKEN }}
 
 updates:
   - package-ecosystem: maven
     directory: /
     registries:
       - github-jarios-parent
-      - github-email-helper
-      - github-encrypt-helper
-      - github-properties-helper
-      - github-version-helper
     schedule:
       interval: weekly
       day: monday
