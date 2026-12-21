@@ -2,14 +2,14 @@
 
 Configuración Maven centralizada para los proyectos Java de `local.jarios`: gestión de dependencias, herramientas de construcción, controles de calidad y publicación de artefactos.
 
-**Artefacto Maven:** `local.jarios:jarios-parent:3.0.0`
+**Artefacto Maven:** `local.jarios:jarios-parent:3.0.1`
 **Repositorio:** [contratacionmalaga/jarios-parent](https://github.com/contratacionmalaga/jarios-parent)
 
 ## Información de la versión
 
 | Característica | Configuración |
 |---|---|
-| Versión del parent | **3.0.0** |
+| Versión del parent | **3.0.1** |
 | Tipo de artefacto | `pom` |
 | Java de referencia y compilación | **21** |
 | Maven mínimo configurado | **3.10.0** |
@@ -21,7 +21,7 @@ Configuración Maven centralizada para los proyectos Java de `local.jarios`: ges
 | Publicación | GitHub Packages |
 | Fecha de revisión del inventario | 21 de diciembre de 2026 |
 
-La versión 3.0.0 deja en manos de cada consumidor la elección de las versiones de los cuatro helpers de `local.jarios`. Antes de cambiar el parent, revisa la [guía de migración](#migración-de-los-helpers-a-300). Se mantienen las 36 dependencias externas, los 21 plugins y los requisitos de Java y Maven de 2.0.1.
+La [versión 3.0.1](docs/releases/v3.0.1/readme.md) actualiza Logback, JAXB Runtime, Checkstyle y los plugins Build Helper y Versions. Desde 3.0.0 cada consumidor elige las versiones de los cuatro helpers de `local.jarios`. Si migras desde 2.x, revisa la [guía de migración](#migración-de-los-helpers-a-300).
 
 - **MariaDB Connector/J 4** usa `sslMode=verify-full` de forma predeterminada. Comprueba las conexiones JDBC de las aplicaciones y los entornos de pruebas, incluida la confianza en el certificado del servidor. [Notas de Connector/J 4](https://mariadb.com/resources/blog/whats-new-in-mariadb-connector-j-4-0/)
 - **Apache POI 6** devuelve por defecto el resultado guardado de las celdas con fórmulas en `DataFormatter.formatCellValue` si se invoca sin evaluador. La descarga oficial de órganos de contratación comprobada el 25 de noviembre de 2026 carece de fórmulas y produjo la misma fecha y las mismas filas con POI 5.5.1 y 6.0.0. [Historial de Apache POI](https://poi.apache.org/changes.html)
@@ -69,7 +69,7 @@ Declarar el parent en el POM:
 <parent>
     <groupId>local.jarios</groupId>
     <artifactId>jarios-parent</artifactId>
-    <version>3.0.0</version>
+    <version>3.0.1</version>
     <relativePath/>
 </parent>
 ```
@@ -102,7 +102,7 @@ Para instalar este parent en el repositorio Maven local:
 
 | Coordenadas Maven | Versión | Propiedad | Finalidad |
 |---|---|---|---|
-| `ch.qos.logback:logback-classic` | 1.6.8 | `logback.version` | Implementación de logging |
+| `ch.qos.logback:logback-classic` | 1.6.10 | `logback.version` | Implementación de logging |
 | `com.fasterxml.jackson.core:jackson-annotations` | 2.23 | `jackson.annotations.version` | Anotaciones JSON |
 | `com.fasterxml.jackson.core:jackson-core` | 2.23.1 | `jackson.version` | Procesamiento JSON |
 | `com.fasterxml.jackson.core:jackson-databind` | 2.23.1 | `jackson.version` | Conversión entre Java y JSON |
@@ -111,7 +111,7 @@ Para instalar este parent en el repositorio Maven local:
 | `com.zaxxer:HikariCP` | 7.1.0 | `hikaricp.version` | Pool de conexiones JDBC |
 | `jakarta.persistence:jakarta.persistence-api` | 3.2.0 | `jakarta.persistence.version` | API de persistencia |
 | `jakarta.xml.bind:jakarta.xml.bind-api` | 4.0.6 | `jakarta.xml.bind.version` | API XML |
-| `org.glassfish.jaxb:jaxb-runtime` | 4.0.9 | `jaxb.runtime.version` | Implementación JAXB |
+| `org.glassfish.jaxb:jaxb-runtime` | 4.0.10 | `jaxb.runtime.version` | Implementación JAXB |
 | `org.assertj:assertj-core` | 3.27.7 | `assertj.version` | Aserciones para pruebas |
 | `org.hibernate.orm:hibernate-core` | 7.4.18.Final | `hibernate.version` | Persistencia ORM |
 | `org.hibernate.orm:hibernate-hikaricp` | 7.4.18.Final | `hibernate.version` | Integración Hibernate/HikariCP |
@@ -195,8 +195,8 @@ Definir solo la propiedad deja la dependencia sin versión. Para `properties-hel
 | `org.apache.maven.plugins:maven-surefire-plugin` | 3.7.0 | Pruebas unitarias |
 | `com.diffplug.spotless:spotless-maven-plugin` | 3.12.0 | Formato |
 | `com.github.spotbugs:spotbugs-maven-plugin` | 4.10.5.0 | Análisis estático |
-| `org.codehaus.mojo:build-helper-maven-plugin` | 3.8.0 | Tareas auxiliares |
-| `org.codehaus.mojo:versions-maven-plugin` | 2.25.3 | Mantenimiento de versiones |
+| `org.codehaus.mojo:build-helper-maven-plugin` | 3.9.0 | Tareas auxiliares |
+| `org.codehaus.mojo:versions-maven-plugin` | 2.26.0 | Mantenimiento de versiones |
 | `org.owasp:dependency-check-maven` | 13.1.0 | Vulnerabilidades conocidas |
 | `org.jacoco:jacoco-maven-plugin` | 0.8.16 | Cobertura |
 
@@ -204,7 +204,7 @@ Definir solo la propiedad deja la dependencia sin versión. Para `properties-hel
 
 | Componente | Propiedad | Versión | Uso |
 |---|---|---|---|
-| Checkstyle | `checkstyle.version` | 14.4.0 | Dependencia del plugin Checkstyle |
+| Checkstyle | `checkstyle.version` | 14.5.0 | Dependencia del plugin Checkstyle |
 | Google Java Format | `google.java.format.version` | 1.36.1 | Formateador de Spotless |
 | Find Security Bugs | `findsecbugs.plugin.version` | 1.14.0 | Propiedad heredable; no activa el analizador en este POM |
 | UUID, propiedad conservada | `uuid.version` | 5.2.0 | Propiedad heredable sin referencias internas |
@@ -380,9 +380,9 @@ Para investigar un consumidor:
 
 ## Publicación de una versión
 
-La versión se prepara localmente y solo queda disponible para consumidores remotos después de publicarse. El workflow exige un tag `v<versión>` que coincida con el POM. Para esta versión corresponde **`v3.0.0`**.
+La versión se prepara localmente y solo queda disponible para consumidores remotos después de publicarse. El workflow exige un tag `v<versión>` que coincida con el POM. Para esta versión corresponde **`v3.0.1`**.
 
-Las [notas de actualización](docs/releases/v3.0.0/readme.md) se usan como descripción de la release y se adjuntan como `readme.md`.
+Las [notas de actualización](docs/releases/v3.0.1/readme.md) se usan como descripción de la release y se adjuntan como `readme.md`.
 
 El workflow obtiene el código del tag, comprueba la versión, ejecuta `clean verify`, publica con `deploy` y crea la GitHub Release si no existe. Adjunta los JAR de `target` cuando los encuentra; este proyecto publica principalmente un POM.
 
