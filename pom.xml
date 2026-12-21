@@ -65,7 +65,7 @@
         <jasypt.version>1.9.3</jasypt.version>
         <jakarta.validation.version>3.1.1</jakarta.validation.version>
         <jakarta.annotation.version>3.0.0</jakarta.annotation.version>
-        <checkstyle.version>14.4.0</checkstyle.version>
+        <checkstyle.version>14.5.0</checkstyle.version>
         <checkstyle.config.location>google_checks.xml</checkstyle.config.location>
         <checkstyle.console.output>true</checkstyle.console.output>
         <checkstyle.fails.on.error>true</checkstyle.fails.on.error>
