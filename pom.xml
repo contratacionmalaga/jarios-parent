@@ -79,7 +79,7 @@
         <dependency.check.data.directory>${user.home}/.m2/dependency-check-data</dependency.check.data.directory>
         <dependency.check.fail.build.on.cvss>8.0</dependency.check.fail.build.on.cvss>
 
-        <build.helper.maven.plugin.version>3.8.0</build.helper.maven.plugin.version>
+        <build.helper.maven.plugin.version>3.9.0</build.helper.maven.plugin.version>
         <dependency.check.maven.version>13.1.0</dependency.check.maven.version>
         <findsecbugs.plugin.version>1.14.0</findsecbugs.plugin.version>
         <maven.antrun.plugin.version>3.2.0</maven.antrun.plugin.version>
