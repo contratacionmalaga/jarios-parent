@@ -40,7 +40,7 @@
         <jackson.version>2.23.1</jackson.version>
         <jackson.annotations.version>2.23</jackson.annotations.version>
         <jakarta.xml.bind.version>4.0.6</jakarta.xml.bind.version>
-        <jaxb.runtime.version>4.0.9</jaxb.runtime.version>
+        <jaxb.runtime.version>4.0.10</jaxb.runtime.version>
         <jakarta.mail.version>2.0.2</jakarta.mail.version>
         <jakarta.persistence.version>3.2.0</jakarta.persistence.version>
         <jsoup.version>1.24.1</jsoup.version>
