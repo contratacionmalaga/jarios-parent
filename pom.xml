@@ -80,7 +80,7 @@
         <dependency.check.fail.build.on.cvss>8.0</dependency.check.fail.build.on.cvss>
 
         <encrypt-helper.version>7.1.0</encrypt-helper.version>
-        <email-helper.version>6.2.0</email-helper.version>
+        <email-helper.version>6.4.0</email-helper.version>
         <property-helper.version>6.1.0</property-helper.version>
         <version-helper.version>6.2.0</version-helper.version>
 
