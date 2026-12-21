@@ -48,7 +48,7 @@
         <logback.version>1.6.6</logback.version>
         <lombok.version>1.18.48</lombok.version>
         <mariadb.version>3.5.11</mariadb.version>
-        <poi.version>5.5.1</poi.version>
+        <poi.version>6.0.1</poi.version>
         <reflections.version>0.10.2</reflections.version>
         <slf4j.version>2.0.20</slf4j.version>
         <log4j.version>2.26.1</log4j.version>
