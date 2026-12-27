@@ -2,14 +2,14 @@
 
 Configuración Maven centralizada para los proyectos Java de `local.jarios`: gestión de dependencias, herramientas de construcción, controles de calidad y publicación de artefactos.
 
-**Artefacto Maven:** `local.jarios:jarios-parent:3.0.1`
+**Artefacto Maven:** `local.jarios:jarios-parent:3.1.0`
 **Repositorio:** [contratacionmalaga/jarios-parent](https://github.com/contratacionmalaga/jarios-parent)
 
 ## Información de la versión
 
 | Característica | Configuración |
 |---|---|
-| Versión del parent | **3.0.1** |
+| Versión del parent | **3.1.0** |
 | Tipo de artefacto | `pom` |
 | Java de referencia y compilación | **21** |
 | Maven mínimo configurado | **3.10.0** |
@@ -19,9 +19,9 @@ Configuración Maven centralizada para los proyectos Java de `local.jarios`: ges
 | Dependencias gestionadas | 36 |
 | Plugins gestionados | 21 |
 | Publicación | GitHub Packages |
-| Fecha de revisión del inventario | 21 de diciembre de 2026 |
+| Fecha de revisión del inventario | 27 de diciembre de 2026 |
 
-La [versión 3.0.1](docs/releases/v3.0.1/readme.md) actualiza Logback, JAXB Runtime, Checkstyle y los plugins Build Helper y Versions. Desde 3.0.0 cada consumidor elige las versiones de los cuatro helpers de `local.jarios`. Si migras desde 2.x, revisa la [guía de migración](#migración-de-los-helpers-a-300).
+La [versión 3.1.0](docs/releases/v3.1.0/readme.md) actualiza Google Java Format de 1.36.1 a 2.0.0. Revisa el formato de los consumidores antes de activar la verificación de calidad. Desde 3.0.0 cada consumidor elige las versiones de los cuatro helpers de `local.jarios`. Si migras desde 2.x, revisa la [guía de migración](#migración-de-los-helpers-a-300).
 
 - **MariaDB Connector/J 4** usa `sslMode=verify-full` de forma predeterminada. Comprueba las conexiones JDBC de las aplicaciones y los entornos de pruebas, incluida la confianza en el certificado del servidor. [Notas de Connector/J 4](https://mariadb.com/resources/blog/whats-new-in-mariadb-connector-j-4-0/)
 - **Apache POI 6** devuelve por defecto el resultado guardado de las celdas con fórmulas en `DataFormatter.formatCellValue` si se invoca sin evaluador. La descarga oficial de órganos de contratación comprobada el 25 de noviembre de 2026 carece de fórmulas y produjo la misma fecha y las mismas filas con POI 5.5.1 y 6.0.0. [Historial de Apache POI](https://poi.apache.org/changes.html)
@@ -69,7 +69,7 @@ Declarar el parent en el POM:
 <parent>
     <groupId>local.jarios</groupId>
     <artifactId>jarios-parent</artifactId>
-    <version>3.0.1</version>
+    <version>3.1.0</version>
     <relativePath/>
 </parent>
 ```
@@ -205,7 +205,7 @@ Definir solo la propiedad deja la dependencia sin versión. Para `properties-hel
 | Componente | Propiedad | Versión | Uso |
 |---|---|---|---|
 | Checkstyle | `checkstyle.version` | 14.5.0 | Dependencia del plugin Checkstyle |
-| Google Java Format | `google.java.format.version` | 1.36.1 | Formateador de Spotless |
+| Google Java Format | `google.java.format.version` | 2.0.0 | Formateador de Spotless |
 | Find Security Bugs | `findsecbugs.plugin.version` | 1.14.0 | Propiedad heredable; no activa el analizador en este POM |
 | UUID, propiedad conservada | `uuid.version` | 5.2.0 | Propiedad heredable sin referencias internas |
 
@@ -213,7 +213,7 @@ La dependencia Java UUID Generator utiliza `java-uuid-generator.version=5.2.0`. 
 
 Maven Site permanece en **4.0.0-M16**, la versión milestone ya utilizada por el proyecto; no existe una actualización estable de esa línea verificada en esta revisión. No se ha sustituido por la línea 3.x ni migrado Maven a una versión preliminar de la línea 4.
 
-Spotless 3.12.0 usa Google Java Format 2.0.0 por defecto. Este POM fija **1.36.1** para conservar el formato de los consumidores durante la actualización del plugin. [Notas de Spotless](https://github.com/diffplug/spotless/blob/main/plugin-maven/CHANGES.md)
+Al migrar desde Google Java Format 1.36.1, ejecuta `./mvnw -Pquality spotless:apply` en cada consumidor y revisa los cambios antes de ejecutar `./mvnw clean verify -Pquality`. La [versión 2.0.0](https://github.com/google/google-java-format/releases/tag/v2.0.0) cambia la indentación de las lambdas y elimina algunos paréntesis y puntos y coma redundantes. Conviene guardar el reformateo en un commit independiente.
 
 JaCoCo no declara ejecuciones de instrumentación o informes. Failsafe no vincula metas al ciclo de vida. Los consumidores deben activar estas funciones cuando las necesiten.
 
@@ -380,9 +380,9 @@ Para investigar un consumidor:
 
 ## Publicación de una versión
 
-La versión se prepara localmente y solo queda disponible para consumidores remotos después de publicarse. El workflow exige un tag `v<versión>` que coincida con el POM. Para esta versión corresponde **`v3.0.1`**.
+La versión se prepara localmente y solo queda disponible para consumidores remotos después de publicarse. El workflow exige un tag `v<versión>` que coincida con el POM. Para esta versión corresponde **`v3.1.0`**.
 
-Las [notas de actualización](docs/releases/v3.0.1/readme.md) se usan como descripción de la release y se adjuntan como `readme.md`.
+Las [notas de actualización](docs/releases/v3.1.0/readme.md) se usan como descripción de la release y se adjuntan como `readme.md`.
 
 El workflow obtiene el código del tag, comprueba la versión, ejecuta `clean verify`, publica con `deploy` y crea la GitHub Release si no existe. Adjunta los JAR de `target` cuando los encuentra; este proyecto publica principalmente un POM.
 

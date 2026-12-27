@@ -6,7 +6,7 @@
 
     <groupId>local.jarios</groupId>
     <artifactId>jarios-parent</artifactId>
-    <version>3.0.1</version>
+    <version>3.1.0</version>
     <packaging>pom</packaging>
 
     <name>jarios-parent</name>
@@ -71,8 +71,7 @@
         <checkstyle.fails.on.error>true</checkstyle.fails.on.error>
         <checkstyle.max.violations>0</checkstyle.max.violations>
         <jacoco.plugin.version>0.8.16</jacoco.plugin.version>
-        <!-- Keep the current formatter while upgrading Spotless to avoid unrelated formatting changes. -->
-        <google.java.format.version>1.36.1</google.java.format.version>
+        <google.java.format.version>2.0.0</google.java.format.version>
         <javadoc.fail.on.error>true</javadoc.fail.on.error>
         <javadoc.doclint>none</javadoc.doclint>
         <javadoc.quiet>true</javadoc.quiet>
