@@ -53,7 +53,7 @@
         <slf4j.version>2.0.20</slf4j.version>
         <log4j.version>2.26.1</log4j.version>
         <gson.version>2.15.0</gson.version>
-        <java-uuid-generator.version>5.2.0</java-uuid-generator.version>
+        <java-uuid-generator.version>5.2.1</java-uuid-generator.version>
         <uuid.version>5.2.0</uuid.version>
         <postgresql.version>42.7.15</postgresql.version>
         <h2.version>2.5.252</h2.version>
