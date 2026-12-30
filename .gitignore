@@ -24,3 +24,5 @@ Thumbs.db
 
 # Archivos del proyecto
 *.log
+
+/.mvn/wrapper/maven-wrapper.jar
