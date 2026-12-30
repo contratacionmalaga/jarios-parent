@@ -2,26 +2,26 @@
 
 Configuración Maven centralizada para los proyectos Java de `local.jarios`: gestión de dependencias, herramientas de construcción, controles de calidad y publicación de artefactos.
 
-**Artefacto Maven:** `local.jarios:jarios-parent:3.1.0`
+**Artefacto Maven:** `local.jarios:jarios-parent:3.1.1`
 **Repositorio:** [contratacionmalaga/jarios-parent](https://github.com/contratacionmalaga/jarios-parent)
 
 ## Información de la versión
 
 | Característica | Configuración |
 |---|---|
-| Versión del parent | **3.1.0** |
+| Versión del parent | **3.1.1** |
 | Tipo de artefacto | `pom` |
 | Java de referencia y compilación | **21** |
 | Maven mínimo configurado | **3.10.0** |
 | Maven distribuido mediante Wrapper | **3.10.3** |
-| Maven Wrapper | **3.3.4** |
+| Maven Wrapper | **3.4.0** |
 | Codificación | UTF-8 |
 | Dependencias gestionadas | 36 |
 | Plugins gestionados | 21 |
 | Publicación | GitHub Packages |
 | Fecha de revisión del inventario | 27 de diciembre de 2026 |
 
-La [versión 3.1.0](docs/releases/v3.1.0/readme.md) actualiza Google Java Format de 1.36.1 a 2.0.0. Revisa el formato de los consumidores antes de activar la verificación de calidad. Desde 3.0.0 cada consumidor elige las versiones de los cuatro helpers de `local.jarios`. Si migras desde 2.x, revisa la [guía de migración](#migración-de-los-helpers-a-300).
+La [versión 3.1.1](docs/releases/v3.1.1/readme.md) centraliza Okio y actualiza H2, UUID y las herramientas de Maven. Desde 3.0.0 cada consumidor elige las versiones de los cuatro helpers de `local.jarios`. Si migras desde 2.x, revisa la [guía de migración](#migración-de-los-helpers-a-300).
 
 - **MariaDB Connector/J 4** usa `sslMode=verify-full` de forma predeterminada. Comprueba las conexiones JDBC de las aplicaciones y los entornos de pruebas, incluida la confianza en el certificado del servidor. [Notas de Connector/J 4](https://mariadb.com/resources/blog/whats-new-in-mariadb-connector-j-4-0/)
 - **Apache POI 6** devuelve por defecto el resultado guardado de las celdas con fórmulas en `DataFormatter.formatCellValue` si se invoca sin evaluador. La descarga oficial de órganos de contratación comprobada el 25 de noviembre de 2026 carece de fórmulas y produjo la misma fecha y las mismas filas con POI 5.5.1 y 6.0.0. [Historial de Apache POI](https://poi.apache.org/changes.html)
@@ -69,7 +69,7 @@ Declarar el parent en el POM:
 <parent>
     <groupId>local.jarios</groupId>
     <artifactId>jarios-parent</artifactId>
-    <version>3.1.0</version>
+    <version>3.1.1</version>
     <relativePath/>
 </parent>
 ```
@@ -119,9 +119,10 @@ Para instalar este parent en el repositorio Maven local:
 | `org.apache.logging.log4j:log4j-core` | 2.26.1 | `log4j.version` | Implementación de logging |
 | `org.apache.logging.log4j:log4j-to-slf4j` | 2.26.1 | `log4j.version` | Puente Log4j hacia SLF4J |
 | `com.google.code.gson:gson` | 2.15.0 | `gson.version` | Serialización JSON |
-| `com.fasterxml.uuid:java-uuid-generator` | 5.2.0 | `java-uuid-generator.version` | Generación de UUID |
+| `com.fasterxml.uuid:java-uuid-generator` | 5.2.1 | `java-uuid-generator.version` | Generación de UUID |
 | `org.postgresql:postgresql` | 42.7.15 | `postgresql.version` | Controlador JDBC PostgreSQL |
-| `com.h2database:h2` | 2.5.252 | `h2.version` | Base de datos H2 |
+| com.squareup.okio:okio | 3.19.0 | okio.version | E/S de OkHttp |
+| `com.h2database:h2` | 2.6.260 | `h2.version` | Base de datos H2 |
 | `org.apache.commons:commons-text` | 1.15.0 | `commons.text.version` | Utilidades de texto |
 | `org.apache.commons:commons-collections4` | 4.6.0 | `commons.collections.version` | Utilidades de colecciones |
 | `commons-codec:commons-codec` | 1.23.0 | `commons.codec.version` | Codificación y decodificación |
@@ -146,7 +147,7 @@ Para instalar este parent en el repositorio Maven local:
 - **APIs Jakarta:** su gestión no incorpora necesariamente una implementación.
 - **Lombok:** el consumidor debe configurar el procesamiento de anotaciones que requiera su compilación.
 - **Testcontainers:** `mariadb:1.21.4` y `testcontainers-mariadb:2.0.5` son coordenadas de generaciones distintas. El núcleo gestionado es `testcontainers:2.0.5`. Se conserva la entrada antigua para los consumidores existentes, pero se debe verificar expresamente su árbol de dependencias antes de combinarla con el núcleo 2.x. La migración requiere revisar el artefacto y el código consumidor.
-- **H2:** verificar las consultas y las pruebas de persistencia del consumidor al adoptar 2.5.252, especialmente si conserva bases de datos entre ejecuciones.
+- **H2:** verificar las consultas y las pruebas de persistencia del consumidor al adoptar 2.6.260, especialmente si conserva bases de datos entre ejecuciones.
 
 ## Migración de los helpers a 3.0.0
 
@@ -184,14 +185,14 @@ Definir solo la propiedad deja la dependencia sin versión. Para `properties-hel
 | `org.apache.maven.plugins:maven-clean-plugin` | 3.5.0 | Limpieza |
 | `org.apache.maven.plugins:maven-compiler-plugin` | 3.16.0 | Compilación Java |
 | `org.apache.maven.plugins:maven-dependency-plugin` | 3.11.0 | Inspección de dependencias |
-| `org.apache.maven.plugins:maven-enforcer-plugin` | 3.7.0 | Requisitos Java/Maven |
+| `org.apache.maven.plugins:maven-enforcer-plugin` | 3.8.0 | Requisitos Java/Maven |
 | `org.apache.maven.plugins:maven-failsafe-plugin` | 3.7.0 | Pruebas de integración |
 | `org.apache.maven.plugins:maven-jar-plugin` | 3.5.1 | Empaquetado JAR |
 | `org.apache.maven.plugins:maven-javadoc-plugin` | 3.12.0 | Documentación Java |
 | `org.apache.maven.plugins:maven-release-plugin` | 3.3.1 | Operaciones de release |
 | `org.apache.maven.plugins:maven-shade-plugin` | 3.6.2 | Empaquetado con dependencias |
 | `org.apache.maven.plugins:maven-site-plugin` | 4.0.0-M16 | Sitio Maven; versión milestone |
-| `org.apache.maven.plugins:maven-source-plugin` | 3.4.0 | Empaquetado de fuentes |
+| `org.apache.maven.plugins:maven-source-plugin` | 3.5.0 | Empaquetado de fuentes |
 | `org.apache.maven.plugins:maven-surefire-plugin` | 3.7.0 | Pruebas unitarias |
 | `com.diffplug.spotless:spotless-maven-plugin` | 3.12.0 | Formato |
 | `com.github.spotbugs:spotbugs-maven-plugin` | 4.10.5.0 | Análisis estático |
@@ -207,9 +208,9 @@ Definir solo la propiedad deja la dependencia sin versión. Para `properties-hel
 | Checkstyle | `checkstyle.version` | 14.5.0 | Dependencia del plugin Checkstyle |
 | Google Java Format | `google.java.format.version` | 2.0.0 | Formateador de Spotless |
 | Find Security Bugs | `findsecbugs.plugin.version` | 1.14.0 | Propiedad heredable; no activa el analizador en este POM |
-| UUID, propiedad conservada | `uuid.version` | 5.2.0 | Propiedad heredable sin referencias internas |
+| UUID, propiedad conservada | `uuid.version` | 5.2.1 | Propiedad heredable sin referencias internas |
 
-La dependencia Java UUID Generator utiliza `java-uuid-generator.version=5.2.0`. Se conservan las propiedades sin referencias internas porque los consumidores podrían utilizarlas por herencia. Dependabot no garantiza actualizar propiedades sin asociación a coordenadas Maven ni versiones incrustadas en configuraciones específicas de plugins.
+La dependencia Java UUID Generator utiliza `java-uuid-generator.version=5.2.1`. Se conservan las propiedades sin referencias internas porque los consumidores podrían utilizarlas por herencia. Dependabot no garantiza actualizar propiedades sin asociación a coordenadas Maven ni versiones incrustadas en configuraciones específicas de plugins.
 
 Maven Site permanece en **4.0.0-M16**, la versión milestone ya utilizada por el proyecto; no existe una actualización estable de esa línea verificada en esta revisión. No se ha sustituido por la línea 3.x ni migrado Maven a una versión preliminar de la línea 4.
 
@@ -380,9 +381,9 @@ Para investigar un consumidor:
 
 ## Publicación de una versión
 
-La versión se prepara localmente y solo queda disponible para consumidores remotos después de publicarse. El workflow exige un tag `v<versión>` que coincida con el POM. Para esta versión corresponde **`v3.1.0`**.
+La versión se prepara localmente y solo queda disponible para consumidores remotos después de publicarse. El workflow exige un tag `v<versión>` que coincida con el POM. Para esta versión corresponde **`v3.1.1`**.
 
-Las [notas de actualización](docs/releases/v3.1.0/readme.md) se usan como descripción de la release y se adjuntan como `readme.md`.
+Las [notas de actualización](docs/releases/v3.1.1/readme.md) se usan como descripción de la release y se adjuntan como `readme.md`.
 
 El workflow obtiene el código del tag, comprueba la versión, ejecuta `clean verify`, publica con `deploy` y crea la GitHub Release si no existe. Adjunta los JAR de `target` cuando los encuentra; este proyecto publica principalmente un POM.
 
